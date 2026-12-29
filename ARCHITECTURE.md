@@ -1,6 +1,6 @@
-# yorc-zig architecture
+# zigyorc architecture
 
-yorc-zig ports the Rust crate yorc-rs to Zig. Both read the same
+zigyorc ports the Rust crate yorc-rs to Zig. Both read the same
 documents the same way and write the same bytes. They also produce the same
 rows and the same reservoir picks. Where the two differ, PARITY.md says so.
 

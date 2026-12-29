@@ -1,4 +1,4 @@
-//! The XML writer yorc-zig had before the one-pass writer in
+//! The XML writer zigyorc had before the one-pass writer in
 //! src/xml_write.zig: the document is generated twice, once to collect the
 //! namespaces in use and once to write, with `std.fmt` for numbers and a
 //! check of each value before a byte-at-a-time escape. Kept unchanged (bar

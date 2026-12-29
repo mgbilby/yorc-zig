@@ -1,4 +1,4 @@
-//! The JSON reader yorc-zig had before the streaming one in src/json.zig:
+//! The JSON reader zigyorc had before the streaming one in src/json.zig:
 //! std.json parses into a `std.json.Value` tree, and the read view `R` maps
 //! that tree onto the model. Kept unchanged (bar its imports) as the oracle
 //! of the differential tests in json_test.zig and fuzz_test.zig: on any

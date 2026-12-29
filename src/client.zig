@@ -2,7 +2,7 @@
 //! `yorc_client`; it imports module `yorc`) for **occasional
 //! single-record retrieval**. It reads only ORCID's Public API
 //! (`https://pub.orcid.org/v3.0`): it does not provide access to the ORCID
-//! Sandbox or the ORCID Member API, and it writes nothing. yorc-zig is an
+//! Sandbox or the ORCID Member API, and it writes nothing. zigyorc is an
 //! independent open-source project, not affiliated with, endorsed by or
 //! sponsored by ORCID, Inc. yorc-rs's `blocking` with Zig names
 //! (PARITY.md).
@@ -200,7 +200,7 @@ pub const Config = struct {
     backoff_base_ms: u64 = 500,
     /// Largest response body accepted.
     max_body: usize = 256 * 1024 * 1024,
-    user_agent: []const u8 = "yorc-zig/" ++ yorc.version,
+    user_agent: []const u8 = "zigyorc/" ++ yorc.version,
 };
 
 // ============================================================ rate limiter

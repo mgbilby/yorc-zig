@@ -1,4 +1,4 @@
-//! The yorc-zig walkthrough (WALKTHROUGH.md): ten cells, each a
+//! The zigyorc walkthrough (WALKTHROUGH.md): ten cells, each a
 //! function that writes its output into a `*std.Io.Writer`.
 //!
 //!   zig build walkthrough                  # cells 0 to 8 (cell 9 is skipped)

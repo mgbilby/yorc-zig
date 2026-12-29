@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to yorc-zig are listed here. The format follows
+All notable changes to zigyorc are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may break
 the API).
@@ -44,11 +44,11 @@ First release. Requires Zig `0.18.0-dev.131+41f885830` (a development
 snapshot; see README, "Zig version").
 
 Developed as orcid-zig (now yorc; package and module `yorc`, repository
-`yorc-zig`), renamed on 2026-10-18 to stay clear of ORCID's trademark.
+`zigyorc`), renamed on 2026-10-18 to stay clear of ORCID's trademark.
 
 ### Added
 
-- Scope: yorc-zig does not provide access to the ORCID Sandbox or the
+- Scope: zigyorc does not provide access to the ORCID Sandbox or the
   ORCID Member API (no member reads or writes, no payload validation, no
   payload writers). It is an independent open-source project, not
   affiliated with, endorsed by or sponsored by ORCID, Inc.

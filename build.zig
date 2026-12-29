@@ -1,4 +1,4 @@
-//! yorc-zig build, for Zig 0.18.0-dev.131+41f885830 (see README.md).
+//! zigyorc build, for Zig 0.18.0-dev.131+41f885830 (see README.md).
 //!
 //!   zig build test                      # every test (library, client, integration)
 //!   zig build test -Dtest-filter=json   # only tests whose name contains "json"

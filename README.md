@@ -1,4 +1,4 @@
-# yorc-zig: Cultivate your research identity and networks
+# zigyorc: Cultivate your research identity and networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zig](https://img.shields.io/badge/Zig-0.18.0--dev.131-f7a41d)](#zig-version)
@@ -7,7 +7,7 @@
 
 ## Not affiliated with ORCID
 
-yorc-zig is an independent open-source project. It is not affiliated with,
+zigyorc is an independent open-source project. It is not affiliated with,
 endorsed by or sponsored by ORCID, Inc. It does not provide access to the
 ORCID Sandbox or the ORCID Member API: its client module (`yorc_client`)
 reads only ORCID's Public API (`pub.orcid.org`). It reads and converts data
@@ -52,7 +52,7 @@ of that crate's items to its Zig counterpart and lists the gaps.
 
 ## Zig version
 
-**yorc-zig requires a Zig development snapshot:
+**zigyorc requires a Zig development snapshot:
 `0.18.0-dev.131+41f885830`** (`minimum_zig_version` in build.zig.zon). It
 uses the std of that snapshot, including `std.Io`, `std.Io.Reader`/`Writer`,
 `std.http.Client` over `Io`, `@backingInt` and `std.process.Init`. Older
@@ -64,7 +64,7 @@ use exactly this snapshot (from ziglang.org/builds or a pinned toolchain).
 ## Install
 
 ```sh
-zig fetch --save git+https://github.com/mgbilby/yorc-zig#v0.1.0
+zig fetch --save git+https://github.com/mgbilby/zigyorc#v0.1.0
 ```
 
 In `build.zig`:
@@ -252,7 +252,7 @@ part of the package.
 
 ## Performance
 
-yorc-zig never allocates on its own: every call that allocates takes an
+zigyorc never allocates on its own: every call that allocates takes an
 `std.mem.Allocator`, and the choice matters. Writing a record, building its
 rows, the timeline and the diff allocate and free sizeable blocks; with
 Zig's default `std.heap.smp_allocator`, which hands large blocks back to the
@@ -275,7 +275,7 @@ For throughput:
 
 - ARCHITECTURE.md: module layout, memory ownership, reader and writer
   design, client internals.
-- PARITY.md: yorc-rs items next to their yorc-zig counterparts, with
+- PARITY.md: yorc-rs items next to their zigyorc counterparts, with
   the gaps.
 - BENCHMARKS.md: timings against yorc-rs, yorc-duckdb and ORCID's Java
   library, and the cross-check of their outputs; the harness is

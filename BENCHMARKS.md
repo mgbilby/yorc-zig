@@ -1,6 +1,6 @@
-# yorc-zig benchmarks and parity
+# zigyorc benchmarks and parity
 
-Timings of yorc-zig next to the other implementations of the ORCID v3.0
+Timings of zigyorc next to the other implementations of the ORCID v3.0
 message schema in the yorc family, [yorc-rs](https://github.com/mgbilby/yorc-rs)
 and [yorc-duckdb](https://github.com/mgbilby/yorc-duckdb), with ORCID's own
 Java library ([orcid-model](https://github.com/ORCID/orcid-model) 4.0.2, JAXB
@@ -45,7 +45,7 @@ ns/op (lower is faster); A/B is A's time over B's, so below 1 A is faster.
 timeline, diff or dump reader). The Java columns average over the 7
 workloads Java runs, the others over all 12.
 
-What it says about yorc-zig:
+What it says about zigyorc:
 
 - On the same allocator it takes about half yorc-rs's time on average
   (0.52), and is faster on 9 of the 12 workloads: 0.12 of the time for rows,
@@ -104,7 +104,7 @@ figures time one SQL statement each, planning and result handling included,
 and are the closest SQL counterpart of each workload rather than the same
 operation: read them as what a SQL user pays, not library against library.
 
-What this run says about yorc-zig, on Zig's own allocator:
+What this run says about zigyorc, on Zig's own allocator:
 
 - Against ORCID's Java library it takes 0.58 of the time on average, and
   0.32 on XML reads, 0.19 on XML writes, 0.55 on JSON reads.
@@ -123,7 +123,7 @@ What this run says about yorc-zig, on Zig's own allocator:
   allocated values in yorc-rs).
 - ReleaseFast removes every safety check; a Rust release build keeps slice
   bounds checks.
-- yorc-zig has its own XML scanner and reads JSON with `std.json`; yorc-rs
+- zigyorc has its own XML scanner and reads JSON with `std.json`; yorc-rs
   uses quick-xml and serde_json.
 - SHA-256 is the most sensitive to the CPU target: Zig selects SHA-NI at
   compile time from the target, so a baseline build is slower.
@@ -138,7 +138,7 @@ fixture) to every implementation and compared the outputs class by class:
 written XML and JSON byte for byte, section rows, JSON reads, dump members,
 SHA-256, group ids, timelines and changes.
 
-- yorc-zig, yorc-rs and yorc-duckdb were identical in every compared class
+- zigyorc, yorc-rs and yorc-duckdb were identical in every compared class
   (yorc-duckdb's writers in their crosswalk mode, which emits yorc-rs's
   layout).
 - ORCID's Java library, as the reference reader, read 74 of the 75 JSON
@@ -157,7 +157,7 @@ The harness that produced these figures is public:
 small driver programs (Rust, Zig, Java) and the SQL leg for the DuckDB CLI
 that run the workloads above on the same inputs, print one JSON line per
 workload and summarise them, the cross-check that diffs their output trees,
-the committed results of the published runs, and yorc-rs, yorc-zig and
+the committed results of the published runs, and yorc-rs, zigyorc and
 yorc-duckdb as submodules at the commits measured:
 
 ```sh

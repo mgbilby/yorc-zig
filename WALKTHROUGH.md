@@ -1,6 +1,6 @@
-# yorc-zig walkthrough
+# zigyorc walkthrough
 
-A notebook-like tour of yorc-zig in ten cells. It needs only the pinned
+A notebook-like tour of zigyorc in ten cells. It needs only the pinned
 Zig toolchain (`0.18.0-dev.131+41f885830`): no Jupyter, nothing else. Every
 input is a file shipped in the package (`testdata/`), and paths are relative
 to the package root.
@@ -28,7 +28,7 @@ example (its owner, Sofia Maria Garcia Hernandez, is a fictitious person): 12
 works and four other names, but no fundings, affiliations or peer reviews.
 Cell 7 therefore reads ORCID's sample record (`record-3.0.xml`) instead.
 
-yorc-zig is an independent open-source project, not affiliated with,
+zigyorc is an independent open-source project, not affiliated with,
 endorsed by or sponsored by ORCID, Inc. Its client reads only ORCID's
 Public API: no ORCID Sandbox, no ORCID Member API.
 
@@ -344,7 +344,7 @@ var lines = std.mem.splitScalar(u8, csv.written(), '\n');
 for (0..3) |_| try out.print("{s}\n", .{lines.next() orelse break});
 ```
 
-yorc-zig has the fourteen sections of yorc-rs, with the same 300 columns,
+zigyorc has the fourteen sections of yorc-rs, with the same 300 columns,
 so the counts are yorc-rs's.
 The full CSV is in `csv.written()`; the cell prints its first three lines.
 

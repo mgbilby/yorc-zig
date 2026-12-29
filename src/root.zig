@@ -1,4 +1,4 @@
-//! yorc-zig (module `yorc`): Cultivate your research identity and networks. The
+//! zigyorc (module `yorc`): Cultivate your research identity and networks. The
 //! ORCID message schema v3.0 for Zig.
 //!
 //! * `id`: `OrcidId`, ISO 7064 MOD 11-2, the normalisation rules of
@@ -17,10 +17,10 @@
 //!   seeded sampler.
 //!
 //! The client is a separate module, `yorc_client`: it reads only ORCID's
-//! Public API (`pub.orcid.org`). yorc-zig does not provide access to the
+//! Public API (`pub.orcid.org`). zigyorc does not provide access to the
 //! ORCID Sandbox or the ORCID Member API.
 //!
-//! yorc-zig is an independent open-source project. It is not affiliated
+//! zigyorc is an independent open-source project. It is not affiliated
 //! with, endorsed by or sponsored by ORCID, Inc.
 //!
 //! Every function that allocates takes an allocator; documents own their

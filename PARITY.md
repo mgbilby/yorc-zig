@@ -2,7 +2,7 @@
 
 This table maps the public items of the Rust crate
 [yorc-rs](https://github.com/mgbilby/yorc-rs) 0.1.0 to their
-yorc-zig 0.1.0 counterparts. The aim is the same behaviour on the same
+zigyorc 0.1.0 counterparts. The aim is the same behaviour on the same
 input: the same documents read, the same bytes written, the same rows and
 the same reservoir picks. Names follow Zig conventions: `snake_case`
 functions become `camelCase`, `Result` becomes an error union, `Option`
@@ -18,11 +18,11 @@ Status:
 - **same**: same behaviour, tested on the same fixtures.
 - **adapted**: same capability with a different shape; the difference is
   noted.
-- **gap**: not in yorc-zig 0.1.0.
+- **gap**: not in zigyorc 0.1.0.
 
 ## id
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `id::check_char` | `id.checkChar` | same |
 | `id::normalize` | `id.normalize` → `?[19]u8` (no allocation) | same |
@@ -33,7 +33,7 @@ Status:
 
 ## model
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | every struct/enum of `model::{common, activities, person, record}` | the same names in `model` (`Work`, `Funding`, `Affiliation`, `PeerReview`, `ResearchResource`, `Person`, `Record`, ...) | same fields, `snake_case` |
 | closed enums with `Other(String)` | `Vocab(E)`: `.known` / `.other`, `@tagName` = the XML text | adapted |
@@ -46,7 +46,7 @@ Status:
 
 ## xml
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `xml::from_str`, `from_slice` | `xml.parse(gpa, bytes, .{}, ?*Diagnostic)` | same reads. Adds a depth limit (`Options.max_depth`) and a `Diagnostic` with the position and element path. |
 | `xml::to_string`, `document_to_string` | `xml.write(*Writer, root, diag)`, `xml.toOwned` | same bytes. Both write in one pass (one pre-sized buffer, namespaces as a bit set inserted after the root's name, one escape-and-check scan, no formatting machinery). `toOwned` is the one-pass path; `write` into any writer, which has no allocator to buffer with, adds a dry run into a discarding writer for the namespaces, and writes nothing on `error.Unwritable`. |
@@ -55,18 +55,18 @@ Status:
 
 ## json
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `json::from_str`, `from_slice` (with kind) | `json.parse(gpa, kind, bytes, diag)` | same |
 | `json::from_value(serde_json::Value)` | `json.fromValue(gpa, kind, *const std.json.Value, diag)` | adapted (std.json). The value is written out as text and read by the streaming reader; the result is the reader's on that text. |
 | `json::to_string` | `json.write`, `json.toOwned` | same bytes (sorted keys, serde pretty layout) |
 | `json::to_value` | none | **gap:** write to a string and parse it with `std.json` instead |
 | `millis_to_datetime`, `datetime_to_millis` | `json.millisToDatetime(buf, ms)`, `json.datetimeToMillis` | same |
-| float numbers | kept as their source text | adapted. serde parses them to `f64`, which may reformat a non-integer number. yorc-zig keeps the text, which only matters for values that are not ORCID integers. |
+| float numbers | kept as their source text | adapted. serde parses them to `f64`, which may reformat a non-integer number. zigyorc keeps the text, which only matters for values that are not ORCID integers. |
 
 ## rows and hash
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `Section` (`name`, `from_name`, `columns`, `column_index`), `Column`, `ColType` | the same, camelCase | same: 14 sections and 300 columns, including the columns after `source_hash` (`peer_reviews.subject_translated_name_language`, `errors.primary_orcid` and the 21 appended on 2026-10-18) |
 | `Cell` (`is_null`, `as_str`, `as_i64`, `as_bool`) | `rows.Cell` (`isNull`, `asStr`, `asInt`, `asBool`, `format`) | same |
@@ -78,7 +78,7 @@ Status:
 
 ## dump and reservoir
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `dump::open(path)` | `dump.FileArchive.open(gpa, io, path)`, `openAt(gpa, io, dir, sub_path)` | same |
 | tar over any `Read` | `dump.Archive.init(gpa, *std.Io.Reader)`, `next`, `nextXml` | same |
@@ -99,7 +99,7 @@ Member API, nor sign-in (3-legged) OAuth: that is out of scope for the
 public packages. Bulk data comes from the Public Data File (`dump`), which
 is not throttled.
 
-| yorc-rs | yorc-zig | status |
+| yorc-rs | zigyorc | status |
 |---|---|---|
 | `Access` (`Public`, `Custom { api, oauth }`; `realm`, `is_orcid`, `api_base`, `oauth_base`, `permits`, `check_token`) | `client.Access` (`.public`, `.custom`; `realm`, `isOrcid`, `apiBase`, `oauthBase`, `permits`, `checkToken`) | same |
 | `Realm` (`Production`, `Custom`), `Purpose` | `client.Realm` (`.production`, `.custom`), `Purpose` | same |
@@ -121,7 +121,7 @@ is not throttled.
 
 ## Tests
 
-| yorc-rs test | yorc-zig test | status |
+| yorc-rs test | zigyorc test | status |
 |---|---|---|
 | `write_roundtrip.rs` | `tests/xml_test.zig` | same samples. **Gap:** no xmllint XSD validation of written documents. |
 | `write_roundtrip.rs` `writer_matches_reference_*`, `tests/reference_writer` | `tests/xml_write_test.zig`, `tests/xml_write_legacy.zig` | adapted: the values are appended in the model (every `Text`, and one at a time) rather than in the XML text; adds invalid UTF-8, edge values and 100-work bulk documents |
@@ -142,7 +142,7 @@ is not throttled.
 ## In yorc-rs only (gap)
 
 - `Client::search` and `Client::expanded_search` (paged, `MAX_SEARCH_ROWS` 1000), added in yorc-rs's pre-release pass
-- `dump::records` / `DumpRecord` (yorc-zig has `FileArchive.nextXml` instead)
+- `dump::records` / `DumpRecord` (zigyorc has `FileArchive.nextXml` instead)
 - a per-request timeout setting and `Token::is_expired`
 
 These belong to applications, not to this library.

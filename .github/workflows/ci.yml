@@ -1,6 +1,6 @@
-# CI for the public repository mgbilby/yorc-zig. GitHub runs workflows only
+# CI for the public repository mgbilby/zigyorc. GitHub runs workflows only
 # from .github/workflows/ at a repository's root, so this file is inert where
-# yorc-zig/ is a subdirectory; it takes effect once the export places it at the
+# zigyorc/ is a subdirectory; it takes effect once the export places it at the
 # root of the public repository.
 #
 # The Zig version is the exact development snapshot of minimum_zig_version in
